@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAPE ni Carlo kun | Premium Coffee Shop</title>
+    <meta name="description" content="KAPE ni Carlo kun - Your favorite neighborhood coffee shop. Premium brews, cozy vibes, and unforgettable flavors.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f3',
+                            100: '#f9edd9',
+                            200: '#f2d7b0',
+                            300: '#e8bc7e',
+                            400: '#dd9a4a',
+                            500: '#d47f28',
+                            600: '#c5661e',
+                            700: '#a34d1b',
+                            800: '#843e1d',
+                            900: '#6c341b',
+                        },
+                        cream: {
+                            50: '#fefdfb',
+                            100: '#fdf9f0',
+                            200: '#faf3e1',
+                            300: '#f5e8c8',
+                            400: '#eed9a6',
+                            500: '#e5c882',
+                        },
+                        espresso: {
+                            50: '#f5f3f0',
+                            100: '#e8e3dc',
+                            200: '#d4cbbf',
+                            300: '#b9ab9a',
+                            400: '#a3927d',
+                            500: '#927f6a',
+                            600: '#7d6a59',
+                            700: '#66564a',
+                            800: '#554840',
+                            900: '#2c2420',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .bg-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+        .menu-scroll::-webkit-scrollbar { height: 4px; }
+        .menu-scroll::-webkit-scrollbar-track { background: #f3f0eb; border-radius: 2px; }
+        .menu-scroll::-webkit-scrollbar-thumb { background: #d47f28; border-radius: 2px; }
+        @media (max-width: 640px) {
+            .menu-tab { padding: 0.5rem 1rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-espresso-800">
+    <div class="bg-grain fixed inset-0 pointer-events-none z-50"></div>
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-[60] max-w-sm rounded-2xl bg-espresso-900 text-white px-5 py-3 shadow-2xl shadow-espresso-900/20">Added to your order</div>
+
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-coffee-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="#home" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-coffee-500 to-coffee-700 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-mug-hot text-white text-lg"></i>
+                    </div>
+                    <span class="font-display text-xl lg:text-2xl font-bold text-espresso-900">KAPE ni Carlo kun</span>
+                </a>
+                
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-espresso-600 hover:text-coffee-600 transition">Home</a>
+                    <a href="#menu" class="text-sm font-medium text-espresso-600 hover:text-coffee-600 transition">Menu</a>
+                    <a href="#offers" class="text-sm font-medium text-espresso-600 hover:text-coffee-600 transition">Best Offers</a>
+                    <a href="#about" class="text-sm font-medium text-espresso-600 hover:text-coffee-600 transition">About Us</a>
+                    <a href="#contact" class="text-sm font-medium text-espresso-600 hover:text-coffee-600 transition">Contact</a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <a href="https://wa.me/639156108345" target="_blank" id="orderButton" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-espresso-900 text-white text-sm font-medium rounded-full hover:bg-espresso-800 transition">
+                        <i class="fab fa-whatsapp text-xs"></i>
+                        Contact Us
+                        <span id="orderCountBadge" class="hidden min-w-6 h-6 px-1.5 text-xs font-bold rounded-full bg-white/20 flex items-center justify-center">0</span>
+                    </a>
+                    <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-coffee-50 transition">
+                        <i class="fas fa-bars text-espresso-700"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden lg:hidden bg-cream-50 border-t border-coffee-100">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#home" class="block px-4 py-3 text-sm font-medium text-espresso-600 hover:bg-coffee-50 rounded-lg transition">Home</a>
+                <a href="#menu" class="block px-4 py-3 text-sm font-medium text-espresso-600 hover:bg-coffee-50 rounded-lg transition">Menu</a>
+                <a href="#offers" class="block px-4 py-3 text-sm font-medium text-espresso-600 hover:bg-coffee-50 rounded-lg transition">Best Offers</a>
+                <a href="#about" class="block px-4 py-3 text-sm font-medium text-espresso-600 hover:bg-coffee-50 rounded-lg transition">About Us</a>
+                <a href="#contact" class="block px-4 py-3 text-sm font-medium text-espresso-600 hover:bg-coffee-50 rounded-lg transition">Contact</a>
+                <a href="https://wa.me/639156108345" target="_blank" class="block px-4 py-3 text-sm font-medium bg-espresso-900 text-white text-center rounded-lg transition">
+                    <i class="fab fa-whatsapp mr-1"></i> Contact Us
+                    <span id="mobileOrderCount" class="ml-2 hidden min-w-6 h-6 px-1.5 text-xs font-bold rounded-full bg-white/20 inline-flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-20 lg:pt-20">
+        <div class="relative min-h-[90vh] flex items-center overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&q=80" alt="Coffee Shop" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-cream-50/95 via-cream-50/80 to-transparent"></div>
+            </div>
+            
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-coffee-100 rounded-full mb-6">
+                        <span class="w-2 h-2 bg-coffee-500 rounded-full animate-pulse"></span>
+                        <span class="text-sm font-medium text-coffee-700">Now Serving Happiness</span>
+                    </div>
+                    
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-espresso-900 leading-tight mb-6">
+                        Tara Chill, <span class="text-coffee-600">SiP & Enjoy.</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-espresso-600 mb-8 leading-relaxed max-w-lg">
+                        Maligayang pagdating! Sa KAPE ni Carlo Kun, layunin naming pasayahin ang iyong araw ng masarap na kape. Halina at samahan kami sa masayang kwentuhan at Chill, Relaxing at magandang vibes!
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#menu" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-espresso-900 text-white font-medium rounded-full hover:bg-espresso-800 transition shadow-lg shadow-espresso-900/20">
+                            <i class="fas fa-mug-hot"></i>
+                            Explore Our Menu
+                        </a>
+                        <a href="#about" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-espresso-800 font-medium rounded-full border border-coffee-200 hover:border-coffee-400 transition">
+                            Our Story
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="flex flex-wrap items-center gap-6 sm:gap-8 mt-12 pt-8 border-t border-coffee-200">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-espresso-900">12+</div>
+                            <div class="text-xs sm:text-sm text-espresso-500">Years Brewing</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-espresso-900">50+</div>
+                            <div class="text-xs sm:text-sm text-espresso-500">Menu Items</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-espresso-900">10K+</div>
+                            <div class="text-xs sm:text-sm text-espresso-500">Happy Customers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-flex items-center gap-2 px-4 py-2 bg-coffee-100 rounded-full text-sm font-medium text-coffee-700 mb-4">
+                    <i class="fas fa-coffee"></i> Our Menu
+                </span>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-espresso-900 mb-4">What Are You Craving?</h2>
+                <p class="text-espresso-600 max-w-2xl mx-auto">From classic espresso to creative frappes, we've got something for everyone. No judgment, just good vibes and great coffee!</p>
+            </div>
+
+            <div class="flex gap-3 overflow-x-auto pb-4 mb-8 menu-scroll">
+                <button class="menu-tab active px-6 py-2.5 rounded-full text-sm font-medium bg-espresso-900 text-white whitespace-nowrap" data-category="all">All Items</button>
+                <button class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium bg-coffee-50 text-espresso-600 hover:bg-coffee-100 whitespace-nowrap" data-category="hot">Hot Coffee</button>
+                <button class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium bg-coffee-50 text-espresso-600 hover:bg-coffee-100 whitespace-nowrap" data-category="cold">Cold Drinks</button>
+                <button class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium bg-coffee-50 text-espresso-600 hover:bg-coffee-100 whitespace-nowrap" data-category="specialty">Specialty</button>
+                <button class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium bg-coffee-50 text-espresso-600 hover:bg-coffee-100 whitespace-nowrap" data-category="non-coffee">Non-Coffee</button>
+                <button class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium bg-coffee-50 text-espresso-600 hover:bg-coffee-100 whitespace-nowrap" data-category="pastries">Pastries & Snacks</button>
+            </div>
+
+            <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section id="offers" class="py-20 lg:py-32 bg-gradient-to-br from-espresso-900 via-espresso-800 to-espresso-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1920&q=80" alt="" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-sm font-medium text-coffee-300 mb-4">
+                    <i class="fas fa-tag"></i> Limited Time Offers
+                </span>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold mb-4">Special Deals Just for You</h2>
+                <p class="text-white/70 max-w-2xl mx-auto">We love treating our regulars! Grab these sweet deals before they're gone.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition">
+                    <div class="w-14 h-14 bg-gradient-to-br from-coffee-400 to-coffee-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-fire text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Buy 1 Get 1 Free</h3>
+                    <p class="text-white/70 mb-4">Every Friday! Buy any large-sized drink and get a second one on us. Because good things are better shared!</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-coffee-400 font-bold text-lg">Every Friday</span>
+                        <span class="px-3 py-1 bg-coffee-500/20 text-coffee-300 rounded-full text-xs font-medium">Active</span>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition relative overflow-hidden">
+                    <div class="absolute top-4 right-4 px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">HOT</div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-red-400 to-orange-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-percentage text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Happy Hour 3PM-5PM</h3>
+                    <p class="text-white/70 mb-4">20% off ALL drinks during afternoon happy hour. The perfect excuse for a coffee break!</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-coffee-400 font-bold text-lg">3PM - 5PM Daily</span>
+                        <span class="px-3 py-1 bg-coffee-500/20 text-coffee-300 rounded-full text-xs font-medium">Active</span>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-crown text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Loyalty Card</h3>
+                    <p class="text-white/70 mb-4">Collect 10 stamps and get a FREE drink of your choice! We appreciate you choosing us, always.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-coffee-400 font-bold text-lg">Always Available</span>
+                        <span class="px-3 py-1 bg-coffee-500/20 text-coffee-300 rounded-full text-xs font-medium">Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 lg:py-32 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" alt="Coffee Shop Interior" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-4 right-4 sm:-bottom-6 sm:-right-6 lg:-right-10 bg-white rounded-2xl p-4 sm:p-6 shadow-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-coffee-400 to-coffee-600 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-heart text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-espresso-900">12+</div>
+                                <div class="text-sm text-espresso-500">Years of Passion</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <span class="inline-flex items-center gap-2 px-4 py-2 bg-coffee-100 rounded-full text-sm font-medium text-coffee-700 mb-4">
+                        <i class="fas fa-heart"></i> Our Story
+                    </span>
+                    <h2 class="font-display text-4xl lg:text-5xl font-bold text-espresso-900 mb-6">More Than Just Coffee</h2>
+                    <p class="text-lg text-espresso-600 mb-6 leading-relaxed">
+                        Ang KAPE ni Carlo Kun ay munting tambayan na puno ng masasarap na kape, magandang kwentuhan, at masasayang alaala. Nagsimula ito bilang simpleng pangarap na maibahagi ang aming pagmamahal sa kape, at ngayon ay isa nang lugar kung saan ang mga kaibigan ay nagiging pamilya.
+                    </p>
+                    <p class="text-lg text-espresso-600 mb-8 leading-relaxed">
+                        Sa bawat butil ng kape na aming pinipili, sa bawat inuming aming ginagawa, at sa bawat ngiting aming natatanggap, ipinapakita namin ang aming pasasalamat sa inyong walang sawang suporta. Higit pa sa isang coffee shop, ang KAPE ni Carlo Kun ay isang tahanan ng saya, pahinga, at magandang samahan.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-leaf text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900">Ethically Sourced</h4>
+                                <p class="text-sm text-espresso-500">Direct trade with farmers</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-fire text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900">Freshly Roasted</h4>
+                                <p class="text-sm text-espresso-500">Roasted in small batches</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-hand-holding-heart text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900">Made with Love</h4>
+                                <p class="text-sm text-espresso-500">Every cup crafted carefully</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-users text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900">Community First</h4>
+                                <p class="text-sm text-espresso-500">Your second home</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-4xl font-bold text-espresso-900 mb-4">What Our Friends Say</h2>
+                <p class="text-espresso-600">Real reviews from real people who love our coffee!</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-cream-50 rounded-2xl p-6 border border-coffee-100">
+                    <div class="flex items-center gap-1 text-coffee-500 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-espresso-600 mb-6 italic">"Pinakamasarap na kape sa bayan, walang duda! Palaging magiliw ang mga barista at laging tama ang pagkakagawa ng order ko. Ito ang paborito kong lugar para magpahinga at mag-enjoy ng masarap na kape."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-sm">CR</div>
+                        <div>
+                            <div class="font-medium text-espresso-900">Conchita Roxas</div>
+                            <div class="text-xs text-espresso-500">Regular since 2023</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-cream-50 rounded-2xl p-6 border border-coffee-100">
+                    <div class="flex items-center gap-1 text-coffee-500 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-espresso-600 mb-6 italic">"Halos araw-araw akong dumadaan dito bago pumasok sa trabaho. Ang ganda ng ambiance at nakakarelax ang paligid. At yung Caramel Latte nila? Sobrang sarap! Talagang sulit at mare-recommend ko sa lahat."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-bold text-sm">JL</div>
+                        <div>
+                            <div class="font-medium text-espresso-900">Jose Lofranco</div>
+                            <div class="text-xs text-espresso-500">Daily customer</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-cream-50 rounded-2xl p-6 border border-coffee-100">
+                    <div class="flex items-center gap-1 text-coffee-500 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-espresso-600 mb-6 italic">"Perpektong lugar para sa mga work meeting! Mabilis ang WiFi, komportable ang upuan, at napaka-welcoming ng staff. Para ka talagang parte ng pamilya kapag nandito ka. Sobrang gusto ko ang lugar na ito!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-sm">JA</div>
+                        <div>
+                            <div class="font-medium text-espresso-900">Jonifer Ang</div>
+                            <div class="text-xs text-espresso-500">Freelancer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 lg:py-32 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-4 py-2 bg-coffee-100 rounded-full text-sm font-medium text-coffee-700 mb-4">
+                        <i class="fas fa-map-marker-alt"></i> Find Us
+                    </span>
+                    <h2 class="font-display text-4xl lg:text-5xl font-bold text-espresso-900 mb-6">Come Visit Us!</h2>
+                    <p class="text-lg text-espresso-600 mb-8">We'd love to see you! Drop by for a cup and a chat. The door's always open for good company.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900">Address</h4>
+                                <p class="text-espresso-600">Prk 2 Cabinuangan, New Bataan, Davao de Oro, Philippines</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900">Phone</h4>
+                                <p class="text-espresso-600">+63 915 610 8345</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900">Hours</h4>
+                                <p class="text-espresso-600">Mon - Sun: 6:00 AM - 9:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="w-12 h-12 bg-espresso-900 text-white rounded-xl flex items-center justify-center hover:bg-espresso-800 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-espresso-900 text-white rounded-xl flex items-center justify-center hover:bg-espresso-800 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-espresso-900 text-white rounded-xl flex items-center justify-center hover:bg-espresso-800 transition">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-coffee-100">
+                    <h3 class="text-xl font-bold text-espresso-900 mb-6">Send Us a Message</h3>
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Your Name" class="px-4 py-3 bg-cream-50 border border-coffee-200 rounded-xl text-sm focus:outline-none focus:border-coffee-500 transition">
+                            <input type="email" placeholder="Email" class="px-4 py-3 bg-cream-50 border border-coffee-200 rounded-xl text-sm focus:outline-none focus:border-coffee-500 transition">
+                        </div>
+                        <input type="text" placeholder="Subject" class="w-full px-4 py-3 bg-cream-50 border border-coffee-200 rounded-xl text-sm focus:outline-none focus:border-coffee-500 transition">
+                        <textarea rows="4" placeholder="Your Message" class="w-full px-4 py-3 bg-cream-50 border border-coffee-200 rounded-xl text-sm focus:outline-none focus:border-coffee-500 transition resize-none"></textarea>
+                        <p id="formStatus" class="text-sm text-espresso-600"></p>
+                        <button type="submit" class="w-full py-4 bg-espresso-900 text-white font-medium rounded-xl hover:bg-espresso-800 transition flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-espresso-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-coffee-400 to-coffee-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-mug-hot text-white"></i>
+                        </div>
+                        <span class="font-display text-xl font-bold">KAPE ni Carlo kun</span>
+                    </div>
+                    <p class="text-white/60 max-w-sm mb-4">Masarap na kape, magandang samahan, at vibes na babalik-balikan mo. Dito sa KAPE ni Carlo Kun!</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-white/60">
+                        <li><a href="#home" class="hover:text-coffee-400 transition">Home</a></li>
+                        <li><a href="#menu" class="hover:text-coffee-400 transition">Menu</a></li>
+                        <li><a href="#offers" class="hover:text-coffee-400 transition">Offers</a></li>
+                        <li><a href="#about" class="hover:text-coffee-400 transition">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-white/60">
+                        <li><i class="fas fa-phone mr-2"></i> +63 915 610 8345</li>
+                        <li><i class="fas fa-envelope mr-2"></i> kapenicarlokunoffcial@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> New Bataan, Davao de Oro</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-white/40 text-sm">
+                <p>&copy; 2026 KAPE ni Carlo kun. Made with <i class="fas fa-heart text-coffee-500"></i> and lots of coffee.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
